@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inhouse Part Form</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <style>
+        form > p { margin: 8px 0; }
+        label { display:block; font-weight:600; margin-bottom:4px; }
+        input { width:260px; padding:4px; }
+        p[th\\:if] { color:#b00020; margin:4px 0 0 0; font-size:0.95em; }
+    </style>
+</head>
+<body>
+<h1>Inhouse Part Detail</h1>
+
+<form th:action="@{/showFormAddInPart}" th:object="${inhousepart}" method="POST">
+    <!-- Hidden field for update -->
+    <input type="hidden" th:field="*{id}"/>
+
+    <p>
+        <label for="name">Name</label>
+        <input id="name" type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/>
+    </p>
+
+    <p>
+        <label for="price">Price</label>
+        <input id="price" type="text" th:field="*{price}" placeholder="Price" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price Error</p>
+
+    <p>
+        <label for="inv">Inventory</label>
+        <input id="inv" type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
+
+    <!-- Min / Max inventory fields (already present) -->
+    <p>
+        <label for="minInv">Min Inventory</label>
+        <input id="minInv" type="number" th:field="*{minInv}" placeholder="Min Inventory" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('minInv')}" th:errors="*{minInv}">Min Inventory Error</p>
+
+    <p>
+        <label for="maxInv">Max Inventory</label>
+        <input id="maxInv" type="number" th:field="*{maxInv}" placeholder="Max Inventory" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('maxInv')}" th:errors="*{maxInv}">Max Inventory Error</p>
+
+    <p>
+        <label for="partId">Part ID</label>
+        <input id="partId" type="text" th:field="*{partId}" placeholder="Part ID" class="form-control mb-4 col-4"/>
+    </p>
+
+    <p><input type="submit" value="Submit" /></p>
+</form>
+
+<a th:href="@{/mainscreen}">Back to Main Screen</a>
+</body>
+</html>
